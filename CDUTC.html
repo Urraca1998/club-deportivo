@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Profesional - Club Deportivo UTC</title>
+    <style>
+        :root {
+            --naranja-fondo: #f26522; 
+            --azul-institucional: #002d62; 
+            --negro-texto: #1a1a1a;
+            --blanco: #ffffff;
+            --gris-borde: #222222;
+            --facebook: #1877F2;
+            --instagram: #E4405F;
+            --x-twitter: #000000;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--naranja-fondo);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 16px; 
+        }
+
+        .contenedor-formal {
+            width: 100%;
+            max-width: 950px; 
+            background-color: var(--blanco);
+            border: 3px solid var(--negro-texto);
+            box-shadow: 15px 15px 0px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            width: 100%;
+            background-color: var(--azul-institucional);
+            border-bottom: 3px solid var(--negro-texto);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li { flex: 1; text-align: center; }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover { background-color: var(--negro-texto); color: var(--naranja-fondo); }
+
+        .cuerpo-pagina { padding: 40px; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px double var(--azul-institucional);
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+        }
+
+        .logo-img { max-width: 140px; height: auto; }
+
+        .titulos-header h1 {
+            color: var(--azul-institucional);
+            font-size: 2.2em; 
+            text-transform: uppercase;
+            font-weight: 900;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* BENEFICIOS DESPLEGABLES */
+        details {
+            border: 2px solid var(--negro-texto);
+            margin-bottom: 30px;
+            background-color: #f9f9f9;
+        }
+
+        summary {
+            padding: 15px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            background-color: #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .contenido-desplegable {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .lista-beneficios { margin: 0; padding-left: 20px; font-weight: bold; color: var(--azul-institucional); }
+
+        /* FORMULARIO */
+        fieldset { border: 2px solid var(--gris-borde); margin-bottom: 30px; padding: 30px; }
+        legend { background-color: var(--azul-institucional); color: white; padding: 8px 20px; font-weight: bold; text-transform: uppercase; font-size: 0.9em; }
+        label { display: block; margin-bottom: 10px; font-weight: 900; text-transform: uppercase; color: var(--azul-institucional); font-size: 0.9em; }
+        input, select, textarea { width: 100%; padding: 14px; margin-bottom: 20px; border: 2px solid var(--gris-borde); font-size: 1rem; box-sizing: border-box; }
+
+        .grid-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+
+        /* TABLA */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; border: 2px solid var(--negro-texto); font-size: 0.9em; }
+        th { background-color: var(--azul-institucional); color: white; padding: 15px; text-transform: uppercase; }
+        td { padding: 12px; border: 1px solid var(--gris-borde); font-weight: bold; text-align: center; }
+
+        /* DUDAS Y REDES */
+        .seccion-dudas { background-color: #f1f1f1; padding: 40px; border: 3px dashed var(--azul-institucional); margin-top: 50px; }
+        .redes-sociales { display: flex; gap: 15px; justify-content: center; margin-top: 25px; }
+        .btn-social { padding: 12px 25px; color: white; text-decoration: none; font-weight: bold; text-transform: uppercase; border: 2px solid var(--negro-texto); font-size: 0.75em; border-radius: 5px; }
+        
+        .facebook { background-color: var(--facebook); }
+        .instagram { background-color: var(--instagram); }
+        .twitter { background-color: var(--x-twitter); }
+
+        .area-botones { display: flex; justify-content: flex-end; gap: 20px; }
+        button { padding: 15px 40px; font-size: 1em; font-weight: 900; text-transform: uppercase; cursor: pointer; border: 3px solid var(--negro-texto); }
+        .btn-enviar { background-color: var(--azul-institucional); color: white; }
+        .btn-limpiar { background-color: #fff; color: var(--negro-texto); }
+
+        footer { background-color: var(--negro-texto); color: white; text-align: center; padding: 30px 0; font-weight: bold; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-formal">
+        <nav>
+            <ul>
+                <li><a href="https://utc.mx/" target="_blank">Página Oficial UTC</a></li>
+                <li><a href="#registro">Inscripción</a></li>
+                <li><a href="#calendario">Horarios</a></li>
+                <li><a href="#dudas">Soporte</a></li>
+            </ul>
+        </nav>
+
+        <div class="cuerpo-pagina">
+            <header id="inicio">
+                <img src="utc-logo.png" alt="Logo UTC" class="logo-img">
+                <div class="titulos-header">
+                    <h1>CLUB DEPORTIVO UTC</h1>
+                    <div style="font-size: 1em; color: #444; font-weight: bold; text-align: center;">REGISTRO OFICIAL 2026</div>
+                </div>
+                <img src="club-logo.png" alt="Escudo UTC" class="logo-img">
+            </header>
+
+            <details>
+                <summary>▸ CLIC PARA VER BENEFICIOS Y REQUISITOS DEL CLUB</summary>
+                <div class="contenido-desplegable">
+                    <ul class="lista-beneficios">
+                        <li>✓ SEGURO MÉDICO DEPORTIVO INTEGRAL</li>
+                        <li>✓ UNIFORMES OFICIALES DE COMPETENCIA</li>
+                        <li>✓ CRÉDITOS PARA LIBERACIÓN SOCIAL</li>
+                        <li>✓ ACCESO A GIMNASIO Y ALBERCA</li>
+                        <li>✓ ENTRENADORES CERTIFICADOS</li>
+                    </ul>
+                    <div style="border: 2px solid var(--naranja-fondo); padding: 15px; font-size: 0.85em; background: white;">
+                        <strong>REQUISITOS INSTITUCIONALES:</strong><br><br>
+                        1. Promedio mínimo de 8.0.<br>
+                        2. 90% de asistencia a entrenamientos.<br>
+                        3. Certificado médico vigente.<br>
+                        4. Conducta ejemplar.
+                    </div>
+                </div>
+            </details>
+
+            <form action="#" method="post" id="registro">
+                <fieldset>
+                    <legend>01. Datos del Alumno</legend>
+                    <label>Nombre Completo:</label>
+                    <input type="text" placeholder="APELLIDOS Y NOMBRES" required>
+                    
+                    <div class="grid-campos">
+                        <div>
+                            <label>Matrícula:</label>
+                            <input type="text" placeholder="ZRT-101" required>
+                        </div>
+                        <div>
+                            <label>Correo Institucional:</label>
+                            <input type="email" placeholder="usuario@utc.edu.mx" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset id="calendario">
+                    <legend>02. Selección Deportiva</legend>
+                    
+                    <div class="grid-campos">
+                        <div>
+                            <label>Disciplina Deportiva:</label>
+                            <select required>
+                                <option value="">-- SELECCIONE --</option>
+                                <option>FÚTBOL SOCCER</option>
+                                <option>NATACIÓN</option>
+                                <option>BALONCESTO</option>
+                                <option>VOLEIBOL</option>
+                                <option>TAE KWON DO</option>
+                                <option>ATLETISMO</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Categoría de Competencia:</label>
+                            <select required>
+                                <option value="">-- SELECCIONE --</option>
+                                <option>JUVENIL (15-17 años)</option>
+                                <option>SUPERIOR (18+)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Categoría</th>
+                                <th>Días de Entrenamiento</th>
+                                <th>Horario Oficial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>JUVENIL</td>
+                                <td>LUNES - MIÉRCOLES - VIERNES</td>
+                                <td>16:00 - 18:00 HRS</td>
+                            </tr>
+                            <tr>
+                                <td>SUPERIOR</td>
+                                <td>MARTES - JUEVES - SÁBADO</td>
+                                <td>18:00 - 20:00 HRS</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </fieldset>
+
+                <div class="area-botones">
+                    <button type="reset" class="btn-limpiar">Limpiar</button>
+                    <button type="submit" class="btn-enviar">Registrar</button>
+                </div>
+            </form>
+
+            <div class="seccion-dudas" id="dudas">
+                <h2 style="color: var(--azul-institucional); margin-top: 0; font-size: 1.5em;">Módulo de Atención</h2>
+                <form action="#">
+                    <label>Escriba su duda detallada:</label>
+                    <textarea rows="3" placeholder="DETALLE SU CONSULTA AQUÍ..."></textarea>
+                    <button type="button" style="width: 100%; background-color: var(--negro-texto); color: white; margin-bottom: 25px;">ENVIAR CONSULTA</button>
+                </form>
+
+                <div style="text-align: center;">
+                    <label>Visita nuestras Redes Sociales:</label>
+                    <div class="redes-sociales">
+                        <a href="https://www.facebook.com/UTresCulturas" target="_blank" class="btn-social facebook">Facebook</a>
+                        <a href="https://www.instagram.com/utresculturas_oficial" target="_blank" class="btn-social instagram">Instagram</a>
+                        <a href="https://x.com/UTresCulturas" target="_blank" class="btn-social twitter">X / Twitter</a>
+                    </div>
+                </div>
+            </div>
+        </div> 
+
+        <footer>
+            UNIVERSIDAD TRES CULTURAS | COORDINACIÓN DE DEPORTES | 2026
+        </footer>
+    </div>
+
+</body>
+</html>
